@@ -1,0 +1,50 @@
+# ITCCB — IT Costs Crystal Ball
+
+ITCCB by CCISSM is an interactive scenario model for exploring IT costs and asset
+health from 2026 to 2036. It helps software engineers and IT leaders discuss how
+investment choices, AI productivity and software prices affect an information
+system over ten years. All monetary values are in millions of dollars (M$).
+
+## Run locally
+
+Create a web application using the prompt.md file.
+I have used Codex, but you may pick ant tool
+
+## Explore a scenario
+
+1. Describe the opening landscape: SaaS subscriptions, **Make** software built
+   and hosted internally, and **Buy** software purchased and hosted internally.
+   Set units, acquisition values, RUN costs, age and fragility.
+2. Allocate BUILD across asset categories and activities: **NEW** adds assets,
+   **KILL** retires them, **CARE** replaces them, and **MOC** maintains operations.
+   Some Buy CARE can migrate assets to SaaS.
+3. Adjust budget growth, AI savings and cost assumptions. Use **Setup** for
+   additional parameters, then inspect the five chart views and full data table.
+
+The **noAI**, **noSaaS** and **Freeze** shortcuts support scenario comparisons.
+Freeze stops NEW and KILL but still permits CARE migration. noSaaS also changes
+the opening budget. Shortcut **Reset** restores the state before the first
+shortcut, including undoing subsequent edits.
+
+## How the model works
+
+Each year, the model calculates the budget, prices RUN from the previous year's
+portfolio, and allocates the remaining money to BUILD. Investment changes asset
+volumes, acquisition values, average age and fragility. Fragility increases
+support costs; renewal and maintenance improve asset health. AI development
+savings increase investment capacity, while AI operations savings reduce support
+costs. Age and fragility apply to Make and Buy only.
+
+## Files and documentation
+
+-  `prompt.md`: evolving model specification and application requirements.
+- `ITCCB-technical-overview.pdf`: ten slides for a 30-minute technical presentation.
+
+**Version note:** the presentation uses the specification read on 29 November
+2026 and labels its assumptions and formula corrections. The application still
+contains earlier defaults and migration logic; it has not yet been synchronized
+with that revision. Consult `model.js` for implemented behavior.
+
+ITCCB is a discussion tool, not a prediction. Portfolio averages hide individual
+asset differences, acquisition values are approximate, and migration does not
+necessarily preserve equivalent functional scope.
